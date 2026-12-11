@@ -83,5 +83,23 @@
 
     <button id="mark-reviewed-btn" type="button")"> Mark as reviewed </button>
 
+    <script>
+      const spatiusLink = document.getElementById('spatius-link')
+      const reviewButton = document.getElementById('mark-reviewed-btn')
+
+      spatiusLink.addEventListener('click', function () {
+        gtag ('event', 'spatius_link_click', {
+          section: 'executive_verdict'
+        });
+      });
+
+      reviewButton.addEventListener('click', function () {
+        gtag ('event', 'review_btn_click', {
+          target_company: 'spatius'
+        });
+        alert ('reviewed!')
+      });
+    </script>
+    
   </body>
 </html>
