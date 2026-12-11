@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spatius Teardown</title>
+    <style>
+    body {
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 0 20px;
+      font-family: sans-serif;
+      line-height: 1.6;
+    }
+
+    #callout-note {
+      width: 85%;
+      margin: 24px 0;
+      padding: 12px 16px;
+      border-left: 4px solid #2563eb;
+      background-color: #f1f5f9;
+    }
+  </style>
+  </head>
+
+  <body>
+    <h1>Spatius Teardown</h1>
+    <p><a id="spatius-link" href="https://www.spatius.ai/" target="_blank" rel="noopener">Spatius</a> targets product founders and engineers who are building AI agents, AI education and smart customer support. The homepage's biggest leak is premature CTA routing: CTA routes visitors to a signup page before letting them test the product. Replace the hero CTA with an URL to Playground is the fastest lever.</p>
+
+    <h2>Conversion Leaks</h2>
+    <h3>Leak 1: Duplicate and Ambiguous CTAs</h3>
+    <ul>
+    <li><strong>Current:</strong> "Start for free" and "Create your avatar"</li>
+    <li><strong>Why it leaks:</strong> Two labels pointing to the same signup link appear on the same screen, forcing the buyers to pause and guess the difference.</li>
+    <li><strong>Fix:</strong> Delete "Create your avatar". Add "Test now (no signup)" that points to Playground alongside "Start for free" and "Contact us".</li>
+    </ul>
+
+    <h3>Leak 2: Contradictory Pricing and Ambiguous Setup Time</h3>
+    <ul>
+    <li><strong>Current:</strong> "Real-time AI avatars starting at $0.36 per hour and ready to test in 10 minutes."</li>
+    <li><strong>Why it leaks:</strong>
+      <ul>
+        <li>$0.36/hr is the highest annual plan that demands $2,868 upfront instead of a starter plan. The real price for a starter monthly plan is $0.57/hr. This contradiction creates a price expectation gap.</li>
+        <li>"Ready to test in 10 minutes" is ambiguous. A quick web preview can be done in 1 minute while setting up a self-serve test takes more than that depending on the tester's technical skill.</li>
+      </ul>
+    </li>
+    <li><strong>Fix:</strong> "Real-time AI avatars starting at $0.57/hr and ready to test now." or "Real-time AI avatars as low as $0.36/hr and ready to test now."</li>
+    </ul>
+
+    <h3>Leak 3: Irrelevant Analogies</h3>
+    <ul>
+    <li><strong>Current:</strong> "FROM IDEA TO LIVE" use analogies to demonstrate setup steps</li>
+    <li><strong>Why it leaks:</strong> Those live analogies look fancy but they don't illustrate the actual setup steps.</li>
+    <li><strong>Fix:</strong>
+      <ul>
+        <li><strong>Step 01 - Pick an avatar:</strong> Use a live demo switching between the public library page and the custom avatar page.</li>
+        <li><strong>Step 02 - Connect your agent:</strong> Show the exact, copyable code snippet to connect LiveKit</li>
+        <li><strong>Step 03 - Add it to your app:</strong> Specify the real install commands across web, IOS, Android and Flutter apps, plus a direct link to the matching Quickstart.</li>
+      </ul>
+    </li>
+    </ul>
+
+    <h2>Live UX / Funnel Note</h2>
+    <div id="callout-note">
+    <p>A quick, ungated preview already exists in Playground, but it is buried in the top nav bar rather than being routed to skeptical visitors through a CTA.</p>
+    <p>If a visitor does sign up an account first and tests through the Studio preview, they see "Start call" and "Use in an app" highlighted on the same screen. They can click "Use in an app" and get pulled into a steep setup rabbit hole before they click "Start call" and give it a test.</p>
+    <p>Note: I only audited "Try an avatar" after signup. I didn't test "Continue your integration" or run the self-serve live demo.</p>
+    </div>
+
+    <h2>Test Metrics</h2>
+    <ul>
+    <li><strong>Experiment:</strong> Split homepage traffic 50/50 between current version where Playground is buried and the new "Test no (no signup)" version.</li>
+    <li><strong>Primary Metric:</strong> % of homepage visitors who sign up and send at least 1 API request in 7 days. This indicates willingness to buy without waiting for multiple weeks.</li>
+    <li><strong>Guardrail Metric:</strong> Compute cost spent on Playground and Studio preview of new users who send zero API request in 7 days. This indicates the cost spent on non-converting visitors.</li>
+    </ul>
+
+    <button id="mark-reviewed-btn" type="button" onclick="alert('Marked the teardown as review!')"> Mark as reviewed </button>
+
+  </body>
+</html>
